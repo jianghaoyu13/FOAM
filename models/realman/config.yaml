@@ -1,0 +1,112 @@
+
+robot_cfg:  
+  kinematics:  
+    urdf_path: "/home/CNS2026745318/Documents/rbs-pnc-planner/rbs_pnc_planner/models/realman/realman.urdf"  
+    collision_spheres: "/home/CNS2026745318/Documents/rbs-pnc-planner/rbs_pnc_planner/models/collision_models/realman.yaml"  
+
+    asset_root_path: ""   
+    base_link: "base_link"  
+    ee_link: "RH_Link7"  # 或 "LH_Link7"  
+      
+    collision_link_names: [  
+      "base_link", "R_whel_link", "L_whel_link",   
+      "RF_whel_link1", "RF_whel_link2", "RB_whel_link1", "RB_whel_link2",  
+      "LF_whel_link1", "LF_whel_link2", "LB_whel_link1", "LB_whel_link2",  
+      "dipan_D435_link", "LEG_link1", "LEG_link2", "LEG_link3", "LEG_link4", "LEG_link5",  
+      "Head_Link1", "Head_Link2", "HeadD435_link", "Body_D435_link",  
+      "RH_Link0", "RH_Link1", "RH_Link2", "RH_Link3", "RH_Link4", "RH_Link5", "RH_Link6", "RH_Link7",  
+      "RH_D405_Link1", "RH_D405_Link2",  
+      "LH_Link0", "LH_Link1", "LH_Link2", "LH_Link3", "LH_Link4", "LH_Link5", "LH_Link6", "LH_Link7",  
+      "LH_D405_Link1", "LH_D405_Link2"  
+    ]  
+    self_collision_ignore:  
+      # Base and wheel connections (扩展)  
+      "base_link": ["R_whel_link", "L_whel_link", "RF_whel_link1", "RB_whel_link1", "LF_whel_link1", "LB_whel_link1", "dipan_D435_link", "LEG_link1"]  
+      "R_whel_link": ["RF_whel_link1", "RB_whel_link1", "RF_whel_link2", "RB_whel_link2", "LF_whel_link1", "LF_whel_link2", "LB_whel_link1", "LB_whel_link2", "dipan_D435_link"]  
+      "L_whel_link": ["LF_whel_link1", "LB_whel_link1", "RF_whel_link1", "RB_whel_link1", "LF_whel_link2", "LB_whel_link2", "RF_whel_link2", "RB_whel_link2", "dipan_D435_link"]  
+      "RF_whel_link1": ["RF_whel_link2", "LF_whel_link1", "LF_whel_link2", "LB_whel_link1", "LB_whel_link2", "RB_whel_link1", "RB_whel_link2", "dipan_D435_link"]  
+      "RB_whel_link1": ["RB_whel_link2", "LF_whel_link1", "LF_whel_link2", "LB_whel_link1", "LB_whel_link2", "RF_whel_link1", "RF_whel_link2", "dipan_D435_link"]  
+      "LF_whel_link1": ["LF_whel_link2", "LB_whel_link1", "LB_whel_link2", "RF_whel_link1", "RF_whel_link2", "RB_whel_link1", "RB_whel_link2", "dipan_D435_link"]  
+      "LB_whel_link1": ["LB_whel_link2", "LF_whel_link1", "LF_whel_link2", "RF_whel_link1", "RF_whel_link2", "RB_whel_link1", "RB_whel_link2", "dipan_D435_link"]  
+        
+      # Leg chain (大幅扩展)  
+      "LEG_link1": ["LEG_link2", "LEG_link3", "LEG_link4", "LF_whel_link1", "LF_whel_link2", "LH_Link0", "LH_Link1", "LH_Link2", "LH_Link3", "L_whel_link", "RB_whel_link1", "RB_whel_link2", "RF_whel_link1", "RF_whel_link2", "RH_Link0", "RH_Link1", "RH_Link2", "R_whel_link", "dipan_D435_link"]  
+      "LEG_link2": ["LEG_link3", "LEG_link4", "LEG_link5", "LF_whel_link1", "LF_whel_link2", "LH_Link0", "LH_Link1", "LH_Link2", "LH_Link3", "LH_Link4", "L_whel_link", "RB_whel_link1", "RB_whel_link2", "RF_whel_link1", "RF_whel_link2", "RH_Link0", "RH_Link1", "RH_Link2", "RH_Link3", "RH_Link4", "R_whel_link", "dipan_D435_link"]  
+      "LEG_link3": ["LEG_link4", "LEG_link5", "LF_whel_link1", "LF_whel_link2", "LH_Link0", "LH_Link1", "LH_Link2", "LH_Link3", "L_whel_link", "RB_whel_link1", "RB_whel_link2", "RF_whel_link1", "RF_whel_link2", "RH_Link0", "RH_Link1", "RH_Link2", "RH_Link3", "R_whel_link", "dipan_D435_link"]  
+      "LEG_link4": ["LEG_link5", "LF_whel_link1", "LF_whel_link2", "LH_Link0", "LH_Link1", "LH_Link2", "LH_Link3", "L_whel_link", "RB_whel_link1", "RB_whel_link2", "RF_whel_link1", "RF_whel_link2", "RH_Link0", "RH_Link1", "RH_Link2", "RH_Link3", "R_whel_link", "dipan_D435_link"]  
+      "LEG_link5": ["LH_Link0", "LH_Link1", "RH_Link0", "RH_Link1", "dipan_D435_link"]  
+        
+      # Head and sensors (扩展)  
+      "Body_D435_link": ["HeadD435_link", "Head_Link1", "Head_Link2", "LEG_link1", "LEG_link2", "LEG_link3", "LEG_link4", "LEG_link5", "LF_whel_link1", "LF_whel_link2", "LH_Link0", "LH_Link1", "LH_Link2", "RF_whel_link1", "RF_whel_link2", "RH_Link0", "RH_Link1", "RH_Link2", "dipan_D435_link"]  
+      "HeadD435_link": ["Head_Link1", "Head_Link2", "LB_whel_link1", "LB_whel_link2", "LEG_link1", "LEG_link2", "LEG_link3", "LEG_link4", "LEG_link5", "LF_whel_link1", "LF_whel_link2", "LH_Link0", "LH_Link1", "LH_Link2", "L_whel_link", "RB_whel_link1", "RB_whel_link2", "RF_whel_link1", "RF_whel_link2", "RH_Link0", "RH_Link1", "RH_Link2", "R_whel_link", "base_link", "dipan_D435_link"]  
+      "Head_Link1": ["Head_Link2", "LB_whel_link1", "LB_whel_link2", "LEG_link1", "LEG_link2", "LEG_link3", "LEG_link4", "LEG_link5", "LF_whel_link1", "LF_whel_link2", "LH_Link0", "LH_Link1", "LH_Link2", "L_whel_link", "RB_whel_link1", "RB_whel_link2", "RF_whel_link1", "RF_whel_link2", "RH_Link0", "RH_Link1", "RH_Link2", "R_whel_link", "base_link", "dipan_D435_link"]  
+      "Head_Link2": ["LB_whel_link1", "LB_whel_link2", "LEG_link1", "LEG_link2", "LEG_link3", "LEG_link4", "LEG_link5", "LF_whel_link1", "LF_whel_link2", "LH_Link0", "LH_Link1", "LH_Link2", "L_whel_link", "RB_whel_link1", "RB_whel_link2", "RF_whel_link1", "RF_whel_link2", "RH_Link0", "RH_Link1", "RH_Link2", "R_whel_link", "base_link", "dipan_D435_link"]  
+        
+      # Right arm chain (大幅扩展)  
+      "RH_Link0": ["RH_Link1", "RH_Link4", "LH_Link0", "LH_Link1", "LH_Link2", "dipan_D435_link"]  
+      "RH_Link1": ["RH_Link2", "RH_Link3", "RH_Link4", "RH_Link5", "LH_Link0", "LH_Link1", "LH_Link2", "dipan_D435_link"]  
+      "RH_Link2": ["RH_Link3", "RH_Link4", "RH_Link5", "LH_Link0", "LH_Link1", "LH_Link2", "dipan_D435_link"]  
+      "RH_Link3": ["RH_Link4", "RH_Link5", "RH_Link6", "RH_Link7", "dipan_D435_link"]  
+      "RH_Link4": ["RH_Link5", "RH_Link6", "RH_Link7", "dipan_D435_link"]  
+      "RH_Link5": ["RH_Link6", "RH_Link7", "dipan_D435_link"]  
+      "RH_Link6": ["RH_Link7", "dipan_D435_link"]  
+      "RH_Link7": ["RH_D405_Link1"]  
+      "RH_D405_Link1": ["RH_D405_Link2", "RH_Link3", "RH_Link4", "RH_Link5", "RH_Link6", "RH_Link7", "dipan_D435_link"]  
+      "RH_D405_Link2": ["RH_Link3", "RH_Link4", "RH_Link5", "RH_Link6", "RH_Link7", "dipan_D435_link"]  
+        
+      # Left arm chain (大幅扩展)  
+      "LH_Link0": ["LH_Link1", "LH_Link4", "RF_whel_link1", "RF_whel_link2", "RH_Link0", "RH_Link1", "RH_Link2", "dipan_D435_link"]  
+      "LH_Link1": ["LH_Link2", "LH_Link3", "LH_Link4", "LH_Link5", "RH_Link0", "RH_Link1", "RH_Link2", "dipan_D435_link"]  
+      "LH_Link2": ["LH_Link3", "LH_Link4", "LH_Link5", "RH_Link0", "RH_Link1", "RH_Link2", "dipan_D435_link"]  
+      "LH_Link3": ["LH_Link4", "LH_Link5", "LH_Link6", "LH_Link7"]  
+      "LH_Link4": ["LH_Link5", "LH_Link6", "LH_Link7"]  
+      "LH_Link5": ["LH_Link6", "LH_Link7"]  
+      "LH_Link6": ["LH_Link7"]  
+      "LH_Link7": ["LH_D405_Link1"]  
+      "LH_D405_Link1": ["LH_D405_Link2", "LH_Link3", "LH_Link4", "LH_Link5", "LH_Link6", "LH_Link7", "dipan_D435_link"]  
+      "LH_D405_Link2": ["LH_Link3", "LH_Link4", "LH_Link5", "LH_Link6", "LH_Link7", "RB_whel_link2", "RF_whel_link2", "dipan_D435_link"]
+
+
+    self_collision_buffer: {  
+      "base_link": 0.0,  
+      "R_whel_link": 0.0,  
+      "L_whel_link": 0.0,  
+      "RF_whel_link1": 0.0,  
+      "RF_whel_link2": 0.0,  
+      "RB_whel_link1": 0.0,  
+      "RB_whel_link2": 0.0,  
+      "LF_whel_link1": 0.0,  
+      "LF_whel_link2": 0.0,  
+      "LB_whel_link1": 0.0,  
+      "LB_whel_link2": 0.0,  
+      "dipan_D435_link": 0.0,  
+      "LEG_link1": 0.0,  
+      "LEG_link2": 0.0,  
+      "LEG_link3": 0.0,  
+      "LEG_link4": 0.0,  
+      "LEG_link5": 0.0,  
+      "Head_Link1": 0.0,  
+      "Head_Link2": 0.0,  
+      "HeadD435_link": 0.0,  
+      "Body_D435_link": 0.0,  
+      "RH_Link0": 0.0,  
+      "RH_Link1": 0.0,  
+      "RH_Link2": 0.0,  
+      "RH_Link3": 0.0,  
+      "RH_Link4": 0.0,  
+      "RH_Link5": 0.0,  
+      "RH_Link6": 0.0,  
+      "RH_Link7": 0.0,  
+      "RH_D405_Link1": 0.0,  
+      "RH_D405_Link2": 0.0,  
+      "LH_Link0": 0.0,  
+      "LH_Link1": 0.0,  
+      "LH_Link2": 0.0,  
+      "LH_Link3": 0.0,  
+      "LH_Link4": 0.0,  
+      "LH_Link5": 0.0,  
+      "LH_Link6": 0.0,  
+      "LH_Link7": 0.0,  
+      "LH_D405_Link1": 0.0,  
+      "LH_D405_Link2": 0.0  
+    }
